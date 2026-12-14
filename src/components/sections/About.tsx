@@ -5,6 +5,7 @@ import { sectionPadding, type SectionProps } from '../../lib/section';
 import { ROUTES } from '../../lib/router';
 
 import { SectionHeading } from '../ui/SectionHeading';
+import { Avatar } from '../ui/Avatar';
 
 const { photo } = profile;
 const srcset = (ext: string) =>
@@ -48,21 +49,29 @@ export function About({ level = 2, more = false }: SectionProps) {
               className="blob-spin absolute aspect-square w-[130%] bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--accent-strong)_45%,transparent),transparent_70%),radial-gradient(closest-side_at_70%_70%,color-mix(in_oklab,var(--accent-2)_35%,transparent),transparent)]"
             />
             <div className="relative w-full max-w-sm" data-speed="0.4">
-              <div className="blob relative overflow-hidden bg-[linear-gradient(135deg,var(--accent-strong),var(--accent-2))] p-[3px]">
-                <picture>
-                  <source type="image/avif" srcSet={srcset('avif')} sizes={sizes} />
-                  <source type="image/webp" srcSet={srcset('webp')} sizes={sizes} />
-                  <img
-                    src={`${photo.base}-640.webp`}
-                    width={photo.width}
-                    height={photo.height}
-                    alt={t(about.photoAlt)}
-                    loading="lazy"
-                    decoding="async"
-                    className="blob aspect-[4/5] w-full bg-surface-2 object-cover"
-                  />
-                </picture>
-              </div>
+              {photo.ready ? (
+                <div className="blob relative overflow-hidden bg-[linear-gradient(135deg,var(--accent-strong),var(--accent-2))] p-[3px]">
+                  <picture>
+                    <source type="image/avif" srcSet={srcset('avif')} sizes={sizes} />
+                    <source type="image/webp" srcSet={srcset('webp')} sizes={sizes} />
+                    <img
+                      src={`${photo.base}-640.webp`}
+                      width={photo.width}
+                      height={photo.height}
+                      alt={t(about.photoAlt)}
+                      loading="lazy"
+                      decoding="async"
+                      className="blob aspect-[4/5] w-full bg-surface-2 object-cover"
+                    />
+                  </picture>
+                </div>
+              ) : (
+                <Avatar
+                  name="ram"
+                  sizes="(min-width: 1024px) 24rem, 80vw"
+                  className="mx-auto w-4/5"
+                />
+              )}
               <p className="absolute -bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap shadow-[var(--shadow)] glass">
                 <MapPin className="size-3.5 text-accent" aria-hidden />
                 Santander · {profile.country}

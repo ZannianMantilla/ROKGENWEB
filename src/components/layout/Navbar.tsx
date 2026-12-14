@@ -47,7 +47,7 @@ export function Navbar({ route }: { route: RouteId }) {
         aria-label={t(ui.mainNav)}
         className="shell flex h-16 items-center justify-between gap-4"
       >
-        <Link to={ROUTES.home} className="group flex items-center gap-3" data-sound="growl">
+        <Link to={ROUTES.home} className="group flex min-h-11 min-w-11 items-center gap-3" data-sound="growl">
           <span className="sr-only">{`${profile.shortName} — ${t(ui.home)}`}</span>
           {/* El oso es el distintivo de la marca (LOGO/oso.webp → scripts/images.mjs). */}
           <img

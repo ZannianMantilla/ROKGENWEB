@@ -89,7 +89,8 @@ const jsonLd = {
       description: 'Desarrollador de Software | Frontend | Mobile | Análisis de Datos | Soporte TI',
       email: 'mailto:zanniancelis@gmail.com',
       telephone: '+57 324 603 3634',
-      image: abs('/assets/generated/foto-640.webp'),
+      // TODO: vuelve a '/assets/generated/foto-640.webp' cuando public/assets/foto.jpg sea la foto real.
+      image: abs('/assets/generated/avatar-ram-720.webp'),
       ...(SITE_URL && { url: `${SITE_URL}/` }),
       address: {
         '@type': 'PostalAddress',

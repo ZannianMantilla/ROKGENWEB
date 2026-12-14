@@ -25,6 +25,8 @@ export const profile = {
   /** Año desde el que se cuentan los años de experiencia (Técnico en Sistemas / Soporte, 2022). */
   careerStartYear: 2022,
   photo: {
+    /** TODO: pon `true` cuando public/assets/foto.jpg sea tu foto real; mientras, "Sobre mí" muestra el avatar. */
+    ready: false as boolean,
     /** Generado por `npm run images` a partir de public/assets/foto.jpg */
     base: `${import.meta.env.BASE_URL}assets/generated/foto`,
     widths: [320, 640, 960],
