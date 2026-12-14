@@ -42,9 +42,12 @@ export function Navbar({ route }: { route: RouteId }) {
           aria-pressed={lang === id}
           title={label}
           onClick={() => lang !== id && setLang(id)}
-          className="grid size-10 place-items-center rounded-full opacity-45 grayscale-[0.6] transition-[opacity,filter,background-color,scale] duration-200 hover:opacity-100 hover:grayscale-0 active:scale-[0.94] aria-pressed:bg-surface-2 aria-pressed:opacity-100 aria-pressed:grayscale-0"
+          className="inline-flex h-10 items-center gap-1.5 rounded-full px-2.5 opacity-60 transition-[opacity,background-color,scale] duration-200 hover:opacity-100 active:scale-[0.94] aria-pressed:bg-surface-2 aria-pressed:opacity-100 aria-pressed:ring-1 aria-pressed:ring-accent/60"
         >
           <Flag />
+          <span aria-hidden className="text-[0.7rem] font-semibold tracking-wide">
+            {id.toUpperCase()}
+          </span>
           <span className="sr-only">{label}</span>
         </button>
       ))}
@@ -53,7 +56,7 @@ export function Navbar({ route }: { route: RouteId }) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300 [view-transition-name:site-header] ${
+      className={`fixed inset-x-0 top-0 z-50 border-b pt-[env(safe-area-inset-top)] transition-[background-color,border-color] duration-300 [view-transition-name:site-header] ${
         scrolled ? 'border-x-0 border-t-0 glass' : 'border-transparent'
       }`}
     >
@@ -88,7 +91,7 @@ export function Navbar({ route }: { route: RouteId }) {
                 to={ROUTES[l.id]}
                 aria-current={route === l.id ? 'page' : undefined}
                 className={`relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
-                  route === l.id ? 'bg-surface-2 text-fg' : 'text-muted hover:text-fg'
+                  route === l.id ? 'bg-surface-2 text-fg' : 'text-fg/80 hover:text-fg'
                 }`}
               >
                 {l.label}
@@ -133,7 +136,7 @@ export function Navbar({ route }: { route: RouteId }) {
         className="modal m-0 h-dvh max-h-none w-full max-w-none"
         onClick={(e) => e.target === e.currentTarget && closeMenu()}
       >
-        <div className="flex h-full flex-col bg-bg px-6 pt-3 pb-10">
+        <div className="flex h-full flex-col bg-bg px-6 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(2.5rem,env(safe-area-inset-bottom))]">
           <div className="flex items-center justify-between">
             {controls}
             <button

@@ -18,7 +18,10 @@ export function AboutPage() {
   return (
     <>
       <About level={1} />
-      <div className="shell grid gap-4 pb-24 md:pb-32 lg:grid-cols-3" data-stagger>
+      <div
+        className="shell grid grid-cols-[minmax(0,1fr)] gap-4 pb-24 md:pb-32 lg:grid-cols-3"
+        data-stagger
+      >
         <section aria-labelledby="about-education" className="gradient-ring card p-7 sm:p-9">
           <h2 id="about-education" className="text-2xl font-semibold">
             {t(detail.education)}
@@ -43,7 +46,7 @@ export function AboutPage() {
           </Link>
         </section>
 
-        <div className="grid gap-4">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
           <section aria-labelledby="about-languages" className="gradient-ring card p-7 sm:p-9">
             <h2 id="about-languages" className="text-2xl font-semibold">
               {t(journey.languagesTitle)}

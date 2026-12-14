@@ -26,10 +26,10 @@ export function JourneyPage() {
             {numbers.map((n) => (
               <li key={n.label.es} className="gradient-ring card p-6">
                 <p className="font-display text-5xl font-semibold tracking-tight">
-                  <span data-count={n.value} className="text-gradient">
+                  <span data-count={n.value} className="text-accent tabular-nums">
                     {n.value}
                   </span>
-                  <span className="text-gradient">{n.suffix}</span>
+                  <span className="text-accent">{n.suffix}</span>
                 </p>
                 <p className="mt-2 text-sm leading-snug text-muted">{t(n.label)}</p>
               </li>

@@ -404,7 +404,7 @@ export function Hero() {
         <div className="relative">
           <h1
             id="hero-title"
-            className="max-w-[14ch] text-[clamp(2.6rem,8.4vw,7.25rem)] leading-[0.95] font-semibold tracking-[-0.035em] lg:text-[clamp(3.5rem,6vw,6.5rem)]"
+            className="max-w-[9.25em] text-[clamp(2.6rem,8.4vw,7.25rem)] leading-[0.95] font-semibold tracking-[-0.035em] lg:text-[clamp(3.5rem,6vw,6.5rem)]"
           >
             {t(hero.headline).map((line, i, all) => (
               <span

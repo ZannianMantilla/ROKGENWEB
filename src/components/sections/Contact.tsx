@@ -158,7 +158,7 @@ export function Contact({ level = 2, more = false }: SectionProps) {
         aria-hidden
         className="absolute top-10 -left-40 -z-10 size-[30rem] aura [--p:20%] aura-fuchsia"
       />
-      <div className="shell grid gap-12 lg:grid-cols-[5fr_6fr] lg:gap-16">
+      <div className="shell grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
         <div>
           <SectionHeading
             id="contact-title"
@@ -175,7 +175,7 @@ export function Contact({ level = 2, more = false }: SectionProps) {
           <Sub className="mb-4 text-sm font-semibold text-muted" data-reveal>
             {t(contact.direct.title)}
           </Sub>
-          <ul className="grid gap-3" data-stagger>
+          <ul className="grid grid-cols-[minmax(0,1fr)] gap-3" data-stagger>
             {direct.map((d) => (
               <li key={d.href}>
                 <a
@@ -188,7 +188,9 @@ export function Contact({ level = 2, more = false }: SectionProps) {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold">{d.label}</span>
-                    <span className="block truncate text-sm text-muted">{d.detail}</span>
+                    <span className="block text-sm [overflow-wrap:anywhere] text-muted">
+                      {d.detail}
+                    </span>
                   </span>
                   <ArrowUpRight
                     className="size-5 shrink-0 text-muted transition-transform duration-300 group-hover:rotate-45 group-hover:text-accent"
@@ -331,7 +333,10 @@ export function Contact({ level = 2, more = false }: SectionProps) {
                     disabled={status === 'sending'}
                     className={`${buttonClasses('primary')} flex-1 disabled:cursor-wait disabled:opacity-80 sm:flex-none`}
                   >
-                    <span data-magnetic-inner className="inline-flex items-center gap-2">
+                    <span
+                      data-magnetic-inner
+                      className="inline-flex items-center gap-2 whitespace-nowrap"
+                    >
                       {status === 'sending' ? (
                         <>
                           <LoaderCircle className="size-4 animate-spin" aria-hidden />{' '}

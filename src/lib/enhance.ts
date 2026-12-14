@@ -340,7 +340,6 @@ function initCursor() {
   };
 }
 
-
 /* ---------- Avatar vivo ----------
  * - Con mouse: la mirada y el cuerpo siguen al cursor, y el cristal se enciende al acercarse.
  * - Sin mouse (o con el cursor quieto): mira a su alrededor cada pocos segundos.
@@ -476,7 +475,7 @@ function initMagnetic() {
   return () => offs.forEach((fn) => fn());
 }
 
-/* ---------- Tarjetas con tilt 3D + spotlight ---------- */
+/* ---------- Tarjetas con foco de luz que sigue al cursor ---------- */
 function initTilt() {
   const els = gsap.utils.toArray<HTMLElement>('[data-tilt]');
   const offs = els.map((el) => {
@@ -489,8 +488,6 @@ function initTilt() {
       if (!rect || !last) return;
       const px = (last.clientX - rect.left) / rect.width;
       const py = (last.clientY - rect.top) / rect.height;
-      el.style.setProperty('--ry', `${(px - 0.5) * 10}deg`);
-      el.style.setProperty('--rx', `${(0.5 - py) * 8}deg`);
       el.style.setProperty('--mx', `${px * 100}%`);
       el.style.setProperty('--my', `${py * 100}%`);
     };
@@ -505,8 +502,6 @@ function initTilt() {
     const leave = () => {
       rect = null;
       el.classList.remove('is-tilting');
-      el.style.setProperty('--rx', '0deg');
-      el.style.setProperty('--ry', '0deg');
     };
     el.addEventListener('pointerenter', enter);
     el.addEventListener('pointermove', move);

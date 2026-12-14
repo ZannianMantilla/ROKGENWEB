@@ -55,9 +55,12 @@ html = html.replace(
 const abs = (p) => (SITE_URL ? `${SITE_URL}${p}` : p);
 const head = [];
 
-// Precarga de la fuente display (subset latin): es la del h1, que es el LCP.
+// Precarga de las dos fuentes (subset latin): la del h1 (LCP) y la del texto.
 const assets = readdirSync(join(dist, 'assets'));
-for (const re of [/^bricolage-grotesque-latin-wght-normal.*\.woff2$/]) {
+for (const re of [
+  /^bricolage-grotesque-latin-wght-normal.*\.woff2$/,
+  /^manrope-latin-wght-normal.*\.woff2$/,
+]) {
   const font = assets.find((f) => re.test(f));
   if (font)
     head.push(

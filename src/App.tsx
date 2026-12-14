@@ -100,7 +100,7 @@ export function App() {
     <>
       <a
         href="#main"
-        className="fixed top-3 left-3 z-[100] -translate-y-24 rounded-full bg-accent-strong px-5 py-3 font-semibold text-on-accent transition-transform focus:translate-y-0"
+        className="fixed top-3 left-3 z-[100] -translate-y-24 rounded-full bg-accent-strong px-5 py-3 font-semibold text-on-accent focus:translate-y-0"
       >
         {t(ui.skip)}
       </a>

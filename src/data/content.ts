@@ -1063,7 +1063,7 @@ export type SocialAccount = {
 };
 
 export const areas = {
-  kicker: { es: 'Lo que hago', en: 'What I do' },
+  kicker: { es: '02–04 · Lo que hago', en: '02–04 · What I do' },
   title: { es: 'Tres áreas de trabajo', en: 'Three areas of work' },
   items: [
     {

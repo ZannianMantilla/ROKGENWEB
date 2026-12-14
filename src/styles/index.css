@@ -2,6 +2,36 @@
 @import '@fontsource-variable/manrope/wght.css';
 @import 'tailwindcss';
 
+/* Respaldo con las métricas de cada fuente (medidas en el navegador sobre texto real): mientras
+   llegan los woff2, Arial ocupa lo mismo y el hero no salta al cambiar de fuente. */
+@font-face {
+  font-family: 'Bricolage Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 100 900;
+  size-adjust: 99.72%;
+  ascent-override: 93.26%;
+  descent-override: 27.08%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Manrope Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 100 500;
+  size-adjust: 101.83%;
+  ascent-override: 105.08%;
+  descent-override: 29.46%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Manrope Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600 900;
+  size-adjust: 101.83%;
+  ascent-override: 105.08%;
+  descent-override: 29.46%;
+  line-gap-override: 0%;
+}
+
 /* ---------- Tokens (solo tema oscuro) ----------
  * Morado (marca) y fucsia dominan; el ámbar es el tercer color, solo en detalles.
  * Juntos recuerdan a la ametrina, la piedra que mezcla amatista y citrino. */
@@ -21,7 +51,7 @@
   --accent-3: #fbbf24;
   --danger: #fca5a5;
   --on-accent: #ffffff;
-  --glass: rgb(13 10 24 / 0.62);
+  --glass: rgb(13 10 24 / 0.8);
   --shadow: 0 30px 80px -30px rgb(0 0 0 / 0.75);
   --glow: 0 0 60px -10px color-mix(in oklab, var(--accent-strong) 70%, transparent);
   --mesh-a: #7c3aed;
@@ -32,8 +62,9 @@
 }
 
 @theme inline {
-  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    'Bricolage Grotesque Variable', 'Bricolage Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Manrope Variable', 'Manrope Fallback', ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, monospace;
   --color-bg: var(--bg);
   --color-bg-soft: var(--bg-soft);
@@ -57,6 +88,8 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    /* Sin destello gris al tocar: cada control ya tiene su propio :active */
+    -webkit-tap-highlight-color: transparent;
     text-rendering: optimizeLegibility;
     scroll-padding-top: 5rem;
   }
@@ -66,6 +99,18 @@
   }
   html:not(.lenis) {
     scroll-behavior: smooth;
+  }
+  /* Toque inmediato (sin esperar el doble toque) y sin seleccionar el texto de un control al mantenerlo */
+  a,
+  button,
+  [role='button'],
+  label {
+    touch-action: manipulation;
+  }
+  button,
+  [role='button'] {
+    user-select: none;
+    -webkit-user-select: none;
   }
   body {
     background: var(--bg);
@@ -118,6 +163,12 @@
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   border: 1px solid var(--line);
+}
+/* Sin desenfoque disponible, el fondo casi opaco mantiene legible lo que va encima */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgb(13 10 24 / 0.94);
+  }
 }
 
 @utility card {
@@ -356,15 +407,14 @@
   animation: spin 22s linear infinite;
 }
 
-/* ---------- Tilt / spotlight ---------- */
+/* ---------- Tarjetas con foco de luz: suben 2px al pasar (sin inclinación 3D) ---------- */
 .tilt {
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.5s var(--ease-out-expo);
-  transform-style: preserve-3d;
-  will-change: transform;
+  transition: translate 0.3s var(--ease-out-expo);
 }
-.tilt.is-tilting {
-  transition-duration: 0.12s;
+@media (hover: hover) and (pointer: fine) {
+  .tilt:hover {
+    translate: 0 -2px;
+  }
 }
 .spotlight {
   background: radial-gradient(
@@ -381,11 +431,15 @@
 
 /* Íconos de servicios: micro-animación al hover */
 .svc-icon svg {
-  transition: transform 0.6s var(--ease-out-expo);
+  transition: transform 0.4s var(--ease-out-expo);
 }
-.group:hover .svc-icon svg,
 .group:focus-within .svc-icon svg {
   transform: rotate(-8deg) scale(1.12);
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .svc-icon svg {
+    transform: rotate(-8deg) scale(1.12);
+  }
 }
 
 /* ---------- Dialog ---------- */
@@ -1155,11 +1209,13 @@ dialog.modal[open]::backdrop {
 .guitar {
   transition: translate 0.3s var(--ease-out-expo);
 }
-.guitar:hover {
-  translate: 0 -3px;
-}
-.guitar:hover .fret:not([data-on='true']) {
-  opacity: 0.75;
+@media (hover: hover) and (pointer: fine) {
+  .guitar:hover {
+    translate: 0 -3px;
+  }
+  .guitar:hover .fret:not([data-on='true']) {
+    opacity: 0.75;
+  }
 }
 .guitar:focus-visible {
   outline: 2px solid var(--accent);

@@ -91,7 +91,7 @@ export function About({ level = 2, more = false }: SectionProps) {
           </div>
 
           {/* Datos clave */}
-          <dl className="grid divide-y divide-line card p-3 sm:p-4 lg:col-span-7">
+          <dl className="grid grid-cols-[minmax(0,1fr)] divide-y divide-line card p-3 sm:p-4 lg:col-span-7">
             {about.facts.map((f) => (
               <div
                 key={f.label.es}
@@ -115,15 +115,12 @@ export function About({ level = 2, more = false }: SectionProps) {
                       ? services.items.length
                       : s.value;
               return (
-                <li
-                  key={s.label.es}
-                  className="gradient-ring card p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-7"
-                >
+                <li key={s.label.es} className="gradient-ring card p-6 sm:p-7">
                   <p className="font-display text-5xl font-semibold tracking-tight sm:text-6xl">
-                    <span data-count={value} className="text-gradient">
+                    <span data-count={value} className="text-accent tabular-nums">
                       {value}
                     </span>
-                    <span className="text-gradient">{s.suffix}</span>
+                    <span className="text-accent">{s.suffix}</span>
                   </p>
                   <p className="mt-2 text-sm leading-snug text-muted">{t(s.label)}</p>
                 </li>

@@ -44,7 +44,7 @@ export function Community({ level = 2 }: SectionProps) {
           {totals.map((s) => (
             <li key={s.label.es} className="gradient-ring card p-4 sm:p-6">
               <p className="font-display text-2xl font-semibold tracking-tight sm:text-5xl">
-                <span data-count={s.value} className="text-gradient">
+                <span data-count={s.value} className="text-accent tabular-nums">
                   {fmt(s.value)}
                 </span>
               </p>

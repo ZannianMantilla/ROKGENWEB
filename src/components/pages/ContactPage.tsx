@@ -10,7 +10,10 @@ export function ContactPage() {
   return (
     <>
       <Contact level={1} />
-      <div className="shell grid gap-4 pb-24 md:pb-32 lg:grid-cols-[2fr_1fr]" data-stagger>
+      <div
+        className="shell grid grid-cols-[minmax(0,1fr)] gap-4 pb-24 md:pb-32 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]"
+        data-stagger
+      >
         <section aria-labelledby="contact-by-service" className="gradient-ring card p-7 sm:p-10">
           <h2 id="contact-by-service" className="text-2xl font-semibold sm:text-3xl">
             {t(detail.byService)}
