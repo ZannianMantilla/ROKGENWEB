@@ -57,7 +57,7 @@ export const ui = {
   openMenu: { es: 'Abrir menú', en: 'Open menu' },
   closeMenu: { es: 'Cerrar menú', en: 'Close menu' },
   mainNav: { es: 'Navegación principal', en: 'Main navigation' },
-  langSwitch: { es: 'Switch to English', en: 'Cambiar a español' },
+  langSwitch: { es: 'Idioma', en: 'Language' },
   home: { es: 'Inicio', en: 'Home' },
   footerNav: { es: 'Páginas del sitio', en: 'Site pages' },
 } satisfies Record<string, Localized | Record<string, Localized>>;
@@ -100,7 +100,7 @@ export const hero = {
     ],
   },
   intro: {
-    es: 'Soy Zannián Mantilla Celis, desarrollador de software y community manager en Colombia. Trabajo en mobile, frontend, redes sociales y análisis de datos, y cuido cada proyecto desde la idea hasta la entrega.',
+    es: 'Soy Zannián Mantilla Celis, desarrollador de software y community manager en Colombia. Trabajo en desarrollo móvil, frontend, redes sociales y análisis de datos, y cuido cada proyecto desde la idea hasta la entrega.',
     en: 'I’m Zannián Mantilla Celis, a software developer and community manager based in Colombia. I work across mobile, frontend, social media and data analysis, and I look after every project from idea to delivery.',
   },
   ctaPrimary: { es: 'Hablemos', en: 'Let’s talk' },
@@ -433,7 +433,7 @@ const siteShots = (id: string, name: string) => ({
 });
 
 const frontAndBack: Localized = {
-  es: 'Desarrollo front-end y back-end',
+  es: 'Desarrollo frontend y backend',
   en: 'Front-end and back-end development',
 };
 
@@ -615,7 +615,7 @@ export const projects = {
     showShot: { es: 'Ver captura', en: 'Show screenshot' },
     sitesTitle: { es: 'Sitios web para clientes', en: 'Client websites' },
     sitesIntro: {
-      es: 'Sitios en producción en los que participé en el desarrollo front-end y back-end.',
+      es: 'Sitios en producción en los que participé en el desarrollo frontend y backend.',
       en: 'Live websites where I worked on both front-end and back-end development.',
     },
     visit: { es: 'Visitar sitio', en: 'Visit site' },
@@ -627,7 +627,7 @@ export const projects = {
       id: 'adsolearn',
       title: 'ADSOLEARN',
       year: 2024,
-      type: { es: 'Web app · Educación y empleo', en: 'Web app · Education & jobs' },
+      type: { es: 'App web · Educación y empleo', en: 'Web app · Education & jobs' },
       summary: {
         es: 'Plataforma de freelancing que conecta a aprendices ADSO del SENA con personas y empresas que necesitan proyectos de software.',
         en: 'Freelancing platform that connects SENA software development apprentices with people and companies that need software projects.',
@@ -668,7 +668,7 @@ export const projects = {
       id: 'gymrock',
       title: 'GYMROCK',
       year: 2023,
-      type: { es: 'Web app y escritorio · Fitness', en: 'Web & desktop app · Fitness' },
+      type: { es: 'App web y de escritorio · Fitness', en: 'Web & desktop app · Fitness' },
       summary: {
         es: 'App de entrenamiento con planes por nivel y objetivo, registro de cada serie, calculadoras y seguimiento del progreso.',
         en: 'Training app with plans by level and goal, per-set logging, calculators and progress tracking.',
@@ -720,7 +720,7 @@ export const projects = {
       id: 'maxtriage',
       title: 'MAXTRIAGE',
       year: 2024,
-      type: { es: 'Web app y escritorio · Salud', en: 'Web & desktop app · Health' },
+      type: { es: 'App web y de escritorio · Salud', en: 'Web & desktop app · Health' },
       summary: {
         es: 'Clasificación de triage en cinco niveles: el paciente elige su nivel y sigue su tiempo de espera, y el personal de salud atiende una cola ordenada por gravedad.',
         en: 'Five-level triage classification: patients pick their level and track their wait time, and healthcare staff work through a queue ordered by severity.',
@@ -1185,7 +1185,7 @@ export const contact = {
       en: 'Something went wrong. Try again or reach me directly by email or WhatsApp.',
     },
     fallbackBody: {
-      es: 'Abrí tu cliente de correo con el mensaje listo para enviar.',
+      es: 'Se abrió tu correo con el mensaje listo para enviar.',
       en: 'I opened your email client with the message ready to send.',
     },
     again: { es: 'Enviar otro mensaje', en: 'Send another message' },

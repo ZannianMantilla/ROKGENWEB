@@ -114,7 +114,7 @@ export function Projects({ level = 2, more = false, kicker }: SectionProps & { k
                   </p>
                   <Sub
                     id={`project-${p.id}`}
-                    className="relative mt-5 text-5xl font-bold tracking-[-0.03em] transition-colors duration-500 group-hover:text-accent sm:text-6xl"
+                    className="relative mt-5 text-5xl font-bold tracking-[-0.03em] transition-colors duration-300 group-hover:text-accent sm:text-6xl"
                   >
                     {p.title}
                   </Sub>
@@ -146,7 +146,7 @@ export function Projects({ level = 2, more = false, kicker }: SectionProps & { k
                         {t(L.details)}
                         <span className="sr-only">: {p.title}</span>
                         <ArrowUpRight
-                          className="size-4 transition-transform duration-500 group-hover:rotate-45"
+                          className="size-4 transition-transform duration-300 group-hover:rotate-45"
                           aria-hidden
                         />
                       </span>

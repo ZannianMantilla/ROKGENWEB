@@ -47,11 +47,11 @@ export function Services({ level = 2, more = false }: SectionProps) {
                 >
                   <div aria-hidden className="spotlight pointer-events-none absolute inset-0" />
                   <div className="relative flex items-start justify-between">
-                    <span className="svc-icon grid size-14 place-items-center rounded-2xl border border-[color-mix(in_oklab,var(--accent)_35%,transparent)] bg-[color-mix(in_oklab,var(--accent-strong)_14%,transparent)] text-accent transition-[background-color,color,box-shadow] duration-500 group-hover:bg-brand group-hover:text-white group-hover:shadow-[0_0_32px_-4px_var(--accent-strong)]">
+                    <span className="svc-icon grid size-14 place-items-center rounded-2xl border border-[color-mix(in_oklab,var(--accent)_35%,transparent)] bg-[color-mix(in_oklab,var(--accent-strong)_14%,transparent)] text-accent transition-[background-color,color,box-shadow] duration-300 group-hover:bg-brand group-hover:text-white group-hover:shadow-[0_0_32px_-4px_var(--accent-strong)]">
                       <Icon className="size-6" strokeWidth={1.75} aria-hidden />
                     </span>
                     <span
-                      className="ticker text-outline -mt-2 text-6xl opacity-40 transition-opacity duration-500 group-hover:opacity-100"
+                      className="ticker text-outline -mt-2 text-6xl opacity-40 transition-opacity duration-300 group-hover:opacity-100"
                       aria-hidden
                     >
                       0{i + 1}

@@ -123,7 +123,7 @@ export function Community({ level = 2 }: SectionProps) {
                       alt={`${t(L.post)} ${a.name}`}
                       loading="lazy"
                       decoding="async"
-                      className="aspect-square w-full object-cover transition-transform duration-500 hover:scale-105"
+                      className="aspect-square w-full object-cover transition-transform duration-300 hover:scale-105"
                     />
                   ))}
                 </div>

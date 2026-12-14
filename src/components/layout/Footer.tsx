@@ -57,7 +57,7 @@ export function Footer() {
         >
           <span data-magnetic-inner className="inline-flex items-center gap-3">
             {t(footer.backToTop)}
-            <span className="grid size-9 place-items-center rounded-full bg-surface-2 transition-transform duration-500 group-hover:-translate-y-1">
+            <span className="grid size-9 place-items-center rounded-full bg-surface-2 transition-transform duration-300 group-hover:-translate-y-1">
               <ArrowUp className="size-4" aria-hidden />
             </span>
           </span>

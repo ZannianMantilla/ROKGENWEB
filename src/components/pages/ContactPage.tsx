@@ -25,14 +25,14 @@ export function ContactPage() {
                     href={whatsappLink(`${t(detail.quoteText)} ${t(s.title)}.`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-3 rounded-2xl border border-line bg-surface-2/40 p-3.5 transition-[border-color,transform] duration-500 hover:-translate-y-0.5 hover:border-accent"
+                    className="group flex items-center gap-3 rounded-2xl border border-line bg-surface-2/40 p-3.5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-accent"
                   >
-                    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition-colors duration-500 group-hover:bg-brand group-hover:text-white">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition-colors duration-300 group-hover:bg-brand group-hover:text-white">
                       <Icon className="size-5" aria-hidden />
                     </span>
                     <span className="font-semibold">{t(s.title)}</span>
                     <ArrowUpRight
-                      className="ml-auto size-4 shrink-0 text-muted transition-transform duration-500 group-hover:rotate-45 group-hover:text-accent"
+                      className="ml-auto size-4 shrink-0 text-muted transition-transform duration-300 group-hover:rotate-45 group-hover:text-accent"
                       aria-hidden
                     />
                   </a>

@@ -66,7 +66,12 @@ const MODES = {
     place: { top: '10%', left: '14%', width: '62%' },
     bubble: 'left-10 bottom-52',
     rings: [
-      [glyph('cpu', Cpu), glyph('drive', HardDrive), glyph('router', Router), glyph('server', Server)],
+      [
+        glyph('cpu', Cpu),
+        glyph('drive', HardDrive),
+        glyph('router', Router),
+        glyph('server', Server),
+      ],
       [glyph('ram', MemoryStick), glyph('network', Network), glyph('monitor', MonitorCog)],
     ],
     frets: { left: 48.8, top: 37.9, width: 11.5, height: 16.7 },
@@ -243,7 +248,9 @@ function Orbit({ mode }: { mode: Mode }) {
                 sizes="(min-width: 1024px) 26vw, 1px"
                 fade={m === 'cm'} /* la ilustración termina cortada a media pierna */
               >
-                {m === mode && <CrystalPoke line={t(hero.guitar.modes[m].line)} bubble={MODES[m].bubble} />}
+                {m === mode && (
+                  <CrystalPoke line={t(hero.guitar.modes[m].line)} bubble={MODES[m].bubble} />
+                )}
               </Avatar>
             </div>
           ))}
@@ -274,7 +281,13 @@ function Guitar({ mode, onPick }: { mode: Mode; onPick: (m: Mode) => void }) {
     hide.current = window.setTimeout(() => setSaid(null), 2600);
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
       e.currentTarget.animate(
-        [{ rotate: '0deg' }, { rotate: '-5deg' }, { rotate: '3deg' }, { rotate: '-1.5deg' }, { rotate: '0deg' }],
+        [
+          { rotate: '0deg' },
+          { rotate: '-5deg' },
+          { rotate: '3deg' },
+          { rotate: '-1.5deg' },
+          { rotate: '0deg' },
+        ],
         { duration: 500, easing: 'ease-out' },
       );
   };
@@ -294,8 +307,16 @@ function Guitar({ mode, onPick }: { mode: Mode; onPick: (m: Mode) => void }) {
         className="guitar relative block w-full cursor-pointer rounded-xl"
       >
         <picture>
-          <source type="image/avif" srcSet={set('avif')} sizes="(min-width: 640px) 12.5rem, 10.5rem" />
-          <source type="image/webp" srcSet={set('webp')} sizes="(min-width: 640px) 12.5rem, 10.5rem" />
+          <source
+            type="image/avif"
+            srcSet={set('avif')}
+            sizes="(min-width: 640px) 12.5rem, 10.5rem"
+          />
+          <source
+            type="image/webp"
+            srcSet={set('webp')}
+            sizes="(min-width: 640px) 12.5rem, 10.5rem"
+          />
           <img
             src={`${base}-720.webp`}
             width={2024}
@@ -401,11 +422,14 @@ export function Hero() {
             titular. Se recorta al 45 % de alto de la faceta elegida. */}
           <div
             aria-hidden
-            className="pointer-events-none absolute top-[28%] right-[-10vw] w-[36vw] overflow-hidden [mask-image:linear-gradient(#000_75%,transparent)] transition-[aspect-ratio] duration-500 sm:hidden"
+            className="pointer-events-none absolute top-[28%] right-[-10vw] w-[36vw] overflow-hidden [mask-image:linear-gradient(#000_75%,transparent)] transition-[aspect-ratio] duration-300 sm:hidden"
             style={{ aspectRatio: `${w} / ${Math.round(h * 0.45)}` }}
           >
             {MODE_IDS.map((m) => (
-              <div key={m} className={`mode-swap absolute inset-x-0 top-0 ${m === mode ? '' : 'is-off'}`}>
+              <div
+                key={m}
+                className={`mode-swap absolute inset-x-0 top-0 ${m === mode ? '' : 'is-off'}`}
+              >
                 <Avatar name={MODES[m].avatar} sizes="36vw" />
               </div>
             ))}
@@ -423,10 +447,7 @@ export function Hero() {
           {t(hero.intro)}
         </p>
 
-        <div
-          className="intro mt-10 flex items-center gap-3 sm:gap-5"
-          style={delay(0.46)}
-        >
+        <div className="intro mt-10 flex items-center gap-3 sm:gap-5" style={delay(0.46)}>
           <ButtonLink
             href={whatsappLink(t(hero.whatsappText))}
             external

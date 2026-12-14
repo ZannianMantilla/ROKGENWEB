@@ -73,7 +73,7 @@ export function StackPage() {
                     >
                       <div aria-hidden className="spotlight pointer-events-none absolute inset-0" />
                       <div className="relative flex items-center gap-4">
-                        <span className="grid size-14 shrink-0 place-items-center rounded-2xl border border-line bg-surface-2 transition-transform duration-500 group-hover:-rotate-6">
+                        <span className="grid size-14 shrink-0 place-items-center rounded-2xl border border-line bg-surface-2 transition-transform duration-300 group-hover:-rotate-6">
                           <ToolLogo item={it} size="size-7" colored />
                         </span>
                         <h3 className="text-xl font-semibold">{toolName(it, lang)}</h3>

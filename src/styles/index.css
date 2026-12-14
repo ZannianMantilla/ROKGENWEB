@@ -1197,3 +1197,10 @@ dialog.modal[open]::backdrop {
     transition: none;
   }
 }
+
+/* Respuesta al pulsar en cualquier botón que no traiga la suya (los utilitarios la sobrescriben). */
+@layer base {
+  button:not(:disabled):active {
+    scale: 0.97;
+  }
+}

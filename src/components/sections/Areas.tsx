@@ -97,7 +97,7 @@ export function Areas() {
                     </span>
                     <span
                       aria-hidden
-                      className="ticker text-outline -mt-2 text-6xl opacity-40 transition-opacity duration-500 group-hover:opacity-100"
+                      className="ticker text-outline -mt-2 text-6xl opacity-40 transition-opacity duration-300 group-hover:opacity-100"
                     >
                       0{i + 1}
                     </span>

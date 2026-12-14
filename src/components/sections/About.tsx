@@ -117,7 +117,7 @@ export function About({ level = 2, more = false }: SectionProps) {
               return (
                 <li
                   key={s.label.es}
-                  className="gradient-ring card p-6 transition-transform duration-500 hover:-translate-y-1 sm:p-7"
+                  className="gradient-ring card p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-7"
                 >
                   <p className="font-display text-5xl font-semibold tracking-tight sm:text-6xl">
                     <span data-count={value} className="text-gradient">

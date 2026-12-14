@@ -127,7 +127,7 @@ export function ServicesPage() {
                                   <span className="block text-sm text-muted">{p.detail}</span>
                                 </span>
                                 <ArrowUpRight
-                                  className="size-5 shrink-0 text-muted transition-transform duration-500 group-hover/p:rotate-45 group-hover/p:text-accent"
+                                  className="size-5 shrink-0 text-muted transition-transform duration-300 group-hover/p:rotate-45 group-hover/p:text-accent"
                                   aria-hidden
                                 />
                               </Link>

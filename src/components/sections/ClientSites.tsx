@@ -342,7 +342,7 @@ export function ClientSites({ level, detailed = false }: Props) {
                       {t(L.visit)}
                       <span className="sr-only">: {site.name}</span>
                       <ArrowUpRight
-                        className="size-4 transition-transform duration-500 group-hover:rotate-45"
+                        className="size-4 transition-transform duration-300 group-hover:rotate-45"
                         aria-hidden
                       />
                     </a>

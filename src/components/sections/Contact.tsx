@@ -181,9 +181,9 @@ export function Contact({ level = 2, more = false }: SectionProps) {
                 <a
                   href={d.href}
                   {...(d.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="group flex items-center gap-4 card !rounded-2xl p-4 transition-[border-color,transform,box-shadow] duration-500 hover:-translate-y-1 hover:border-accent hover:shadow-[0_20px_50px_-20px_var(--accent-strong)]"
+                  className="group flex items-center gap-4 card !rounded-2xl p-4 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_20px_50px_-20px_var(--accent-strong)]"
                 >
-                  <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-surface-2 text-fg transition-[background-color,color] duration-500 group-hover:bg-brand group-hover:text-white">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-surface-2 text-fg transition-[background-color,color] duration-300 group-hover:bg-brand group-hover:text-white">
                     {d.icon}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -191,7 +191,7 @@ export function Contact({ level = 2, more = false }: SectionProps) {
                     <span className="block truncate text-sm text-muted">{d.detail}</span>
                   </span>
                   <ArrowUpRight
-                    className="size-5 shrink-0 text-muted transition-transform duration-500 group-hover:rotate-45 group-hover:text-accent"
+                    className="size-5 shrink-0 text-muted transition-transform duration-300 group-hover:rotate-45 group-hover:text-accent"
                     aria-hidden
                   />
                 </a>

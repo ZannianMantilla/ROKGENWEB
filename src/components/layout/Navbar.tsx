@@ -5,8 +5,13 @@ import { setLang } from '../../lib/prefs';
 import { useT } from '../../hooks/useT';
 import { ROUTES, type RouteId } from '../../lib/router';
 import { Link } from '../ui/Link';
+import { FlagCO, FlagUS } from '../ui/Flag';
 
 const PAGES = ['about', 'services', 'stack', 'projects', 'experience', 'contact'] as const;
+const LANGS = [
+  { id: 'es', label: 'Español', Flag: FlagCO },
+  { id: 'en', label: 'English', Flag: FlagUS },
+] as const;
 
 export function Navbar({ route }: { route: RouteId }) {
   const { t, lang } = useT();
@@ -24,22 +29,31 @@ export function Navbar({ route }: { route: RouteId }) {
   const links = PAGES.map((id) => ({ id, label: t(ui.nav[id]) }));
 
   const controls = (
-    <div className="flex items-center gap-1">
-      <button
-        type="button"
-        onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
-        className="grid h-11 min-w-11 place-items-center rounded-full px-2 font-mono text-xs font-semibold tracking-widest text-muted transition-colors hover:text-fg"
-        lang={lang === 'es' ? 'en' : 'es'}
-      >
-        <span aria-hidden>{lang === 'es' ? 'EN' : 'ES'}</span>
-        <span className="sr-only">{t(ui.langSwitch)}</span>
-      </button>
+    <div
+      role="group"
+      aria-label={t(ui.langSwitch)}
+      className="flex items-center rounded-full border border-line p-0.5"
+    >
+      {LANGS.map(({ id, label, Flag }) => (
+        <button
+          key={id}
+          type="button"
+          lang={id}
+          aria-pressed={lang === id}
+          title={label}
+          onClick={() => lang !== id && setLang(id)}
+          className="grid size-10 place-items-center rounded-full opacity-45 grayscale-[0.6] transition-[opacity,filter,background-color,scale] duration-200 hover:opacity-100 hover:grayscale-0 active:scale-[0.94] aria-pressed:bg-surface-2 aria-pressed:opacity-100 aria-pressed:grayscale-0"
+        >
+          <Flag />
+          <span className="sr-only">{label}</span>
+        </button>
+      ))}
     </div>
   );
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-500 [view-transition-name:site-header] ${
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300 [view-transition-name:site-header] ${
         scrolled ? 'border-x-0 border-t-0 glass' : 'border-transparent'
       }`}
     >
@@ -47,7 +61,11 @@ export function Navbar({ route }: { route: RouteId }) {
         aria-label={t(ui.mainNav)}
         className="shell flex h-16 items-center justify-between gap-4"
       >
-        <Link to={ROUTES.home} className="group flex min-h-11 min-w-11 items-center gap-3" data-sound="growl">
+        <Link
+          to={ROUTES.home}
+          className="group flex min-h-11 min-w-11 items-center gap-3"
+          data-sound="growl"
+        >
           <span className="sr-only">{`${profile.shortName} — ${t(ui.home)}`}</span>
           {/* El oso es el distintivo de la marca (LOGO/oso.webp → scripts/images.mjs). */}
           <img
@@ -56,7 +74,7 @@ export function Navbar({ route }: { route: RouteId }) {
             width={41}
             height={48}
             alt=""
-            className="h-10 w-auto transition-transform duration-500 group-hover:scale-110 group-hover:rotate-[-8deg]"
+            className="h-10 w-auto transition-transform duration-300 group-hover:scale-110 group-hover:rotate-[-8deg]"
           />
           <span aria-hidden className="hidden font-display text-[0.95rem] font-semibold sm:block">
             {profile.shortName}
@@ -76,7 +94,7 @@ export function Navbar({ route }: { route: RouteId }) {
                 {l.label}
                 <span
                   aria-hidden
-                  className={`absolute inset-x-3.5 -bottom-px h-px origin-left bg-[linear-gradient(90deg,var(--accent),var(--accent-2))] transition-transform duration-500 ${
+                  className={`absolute inset-x-3.5 -bottom-px h-px origin-left bg-[linear-gradient(90deg,var(--accent),var(--accent-2))] transition-transform duration-300 ${
                     route === l.id ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />
@@ -92,7 +110,7 @@ export function Navbar({ route }: { route: RouteId }) {
             target="_blank"
             rel="noopener noreferrer"
             data-magnetic
-            className="btn-shine ml-2 hidden h-10 items-center rounded-full bg-brand px-5 text-sm font-semibold text-on-accent shadow-[0_8px_30px_-8px_var(--accent-strong)] md:inline-flex"
+            className="btn-shine ml-2 hidden h-10 items-center rounded-full bg-brand px-5 text-sm font-semibold text-on-accent shadow-[0_8px_30px_-8px_var(--accent-strong)] transition-[scale] duration-150 active:scale-[0.97] md:inline-flex"
           >
             <span data-magnetic-inner>{t(hero.ctaPrimary)}</span>
           </a>

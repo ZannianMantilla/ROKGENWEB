@@ -71,7 +71,7 @@ export function SectionHeading({ id, kicker, title, intro, avatar, level = 2, mo
           >
             {more.label}
             <span className="sr-only">: {more.context}</span>
-            <span className="grid size-8 place-items-center rounded-full bg-brand text-white transition-transform duration-500 group-hover:translate-x-1">
+            <span className="grid size-8 place-items-center rounded-full bg-brand text-white transition-transform duration-300 group-hover:translate-x-1">
               <ArrowRight className="size-4" aria-hidden />
             </span>
           </Link>
