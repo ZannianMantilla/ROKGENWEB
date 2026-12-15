@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { ArrowUpRight, CircleAlert, LoaderCircle, Mail, Send } from 'lucide-react';
+import { ArrowUpRight, Check, CircleAlert, Copy, LoaderCircle, Mail, Send } from 'lucide-react';
 import { contact, hero, profile, whatsappLink, detail, ui } from '../../data/content';
 import { useT } from '../../hooks/useT';
 import { sectionPadding, subHeadings, type SectionProps } from '../../lib/section';
@@ -38,6 +38,48 @@ function Field({
         {error}
       </p>
     </div>
+  );
+}
+
+/** Copia el correo sin salir de la página; el icono cambia a un check y aparece "¡Copiado!" encima, sin mover nada. */
+function CopyButton({ value }: { value: string }) {
+  const { t } = useT();
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const id = setTimeout(() => setCopied(false), 1800);
+    return () => clearTimeout(id);
+  }, [copied]);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+      play('pop');
+    } catch {
+      location.href = `mailto:${value}`; // sin permiso de portapapeles: abre el correo
+    }
+  };
+  const icon =
+    'absolute size-5 transition-[opacity,scale,filter] duration-200 ease-[var(--ease-out-expo)]';
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      aria-label={t(detail.copyEmail)}
+      className="absolute top-1/2 right-3 grid size-11 -translate-y-1/2 place-items-center rounded-xl text-muted transition-[background-color,color,scale] duration-150 hover:bg-surface-2 hover:text-fg"
+    >
+      <Copy className={`${icon} ${copied ? 'scale-50 opacity-0 blur-[2px]' : ''}`} aria-hidden />
+      <Check
+        className={`${icon} text-accent-3 ${copied ? '' : 'scale-50 opacity-0 blur-[2px]'}`}
+        aria-hidden
+      />
+      <span
+        role="status"
+        className={`pointer-events-none absolute bottom-full mb-1 rounded-full bg-surface-2 px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-fg shadow-lg transition-[opacity,translate] duration-200 ${copied ? '' : 'translate-y-1 opacity-0'}`}
+      >
+        {copied ? t(detail.copied) : ''}
+      </span>
+    </button>
   );
 }
 
@@ -126,6 +168,7 @@ export function Contact({ level = 2, more = false }: SectionProps) {
       detail: profile.email,
       icon: <Mail className="size-5" aria-hidden />,
       external: false,
+      copy: profile.email,
     },
     {
       href: profile.github,
@@ -177,11 +220,11 @@ export function Contact({ level = 2, more = false }: SectionProps) {
           </Sub>
           <ul className="grid grid-cols-[minmax(0,1fr)] gap-3" data-stagger>
             {direct.map((d) => (
-              <li key={d.href}>
+              <li key={d.href} className="relative">
                 <a
                   href={d.href}
                   {...(d.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="group flex items-center gap-4 card !rounded-2xl p-4 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_20px_50px_-20px_var(--accent-strong)]"
+                  className="group flex items-center gap-4 card !rounded-2xl p-4 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_20px_50px_-20px_var(--accent-strong)] has-[+button]:pr-16"
                 >
                   <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-surface-2 text-fg transition-[background-color,color] duration-300 group-hover:bg-brand group-hover:text-white">
                     {d.icon}
@@ -192,11 +235,14 @@ export function Contact({ level = 2, more = false }: SectionProps) {
                       {d.detail}
                     </span>
                   </span>
-                  <ArrowUpRight
-                    className="size-5 shrink-0 text-muted transition-transform duration-300 group-hover:rotate-45 group-hover:text-accent"
-                    aria-hidden
-                  />
+                  {!d.copy && (
+                    <ArrowUpRight
+                      className="size-5 shrink-0 text-muted transition-transform duration-300 group-hover:rotate-45 group-hover:text-accent"
+                      aria-hidden
+                    />
+                  )}
                 </a>
+                {d.copy && <CopyButton value={d.copy} />}
               </li>
             ))}
           </ul>

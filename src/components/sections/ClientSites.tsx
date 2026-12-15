@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { clientSites, projects } from '../../data/content';
 import { useT } from '../../hooks/useT';
 import { subHeadings } from '../../lib/section';
+import { isPaused } from '../../lib/prefs';
 import { DeviceFrame } from '../ui/Screenshot';
 
 type Props = {
@@ -147,7 +148,7 @@ export function ClientSites({ level, detailed = false }: Props) {
           mode = 'auto';
           resumeAt = now + 1200;
         }
-      } else if (mode === 'auto' && !reduced && now > resumeAt) {
+      } else if (mode === 'auto' && !reduced && !isPaused() && now > resumeAt) {
         pos += SPEED * dt;
       } else if (mode !== 'drag') {
         pos = el.scrollLeft;

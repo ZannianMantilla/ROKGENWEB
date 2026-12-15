@@ -101,6 +101,12 @@
     scroll-behavior: smooth;
   }
   /* Toque inmediato (sin esperar el doble toque) y sin seleccionar el texto de un control al mantenerlo */
+  /* Animaciones pausadas desde el pie: se congelan donde estén, sin saltos */
+  html[data-paused] *,
+  html[data-paused] *::before,
+  html[data-paused] *::after {
+    animation-play-state: paused !important;
+  }
   a,
   button,
   [role='button'],

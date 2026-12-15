@@ -1221,6 +1221,8 @@ export const footer = {
     en: 'Software development from Santander, Colombia.',
   },
   backToTop: { es: 'Volver arriba', en: 'Back to top' },
+  pause: { es: 'Pausar animaciones', en: 'Pause animations' },
+  play: { es: 'Reanudar animaciones', en: 'Resume animations' },
 };
 
 /* ------------------------------------------------------------------ */
@@ -1311,7 +1313,28 @@ export const detail = {
   ctaGoContact: { es: 'Ir al formulario', en: 'Go to the form' },
   byService: { es: '¿Ya sabes qué necesitas?', en: 'Already know what you need?' },
   byServiceIntro: {
-    es: 'Elige un servicio y se abre WhatsApp con el mensaje listo.',
-    en: 'Pick a service and WhatsApp opens with the message ready.',
+    es: 'Marca lo que necesitas y para cuándo. El mensaje se arma solo y lo envías por WhatsApp.',
+    en: 'Tick what you need and when. The message writes itself and you send it on WhatsApp.',
   },
+  servicesLabel: { es: 'Servicios', en: 'Services' },
+  whenLabel: { es: '¿Para cuándo?', en: 'When?' },
+  when: [
+    { es: 'Lo antes posible', en: 'As soon as possible' },
+    { es: 'En 1 o 2 meses', en: 'In 1–2 months' },
+    { es: 'Sin afán', en: 'No rush' },
+  ],
+  whenText: { es: 'Lo necesito', en: 'Timing:' },
+  quoteFor: {
+    es: 'Hola Zannián, vi tu portafolio y quiero cotizar',
+    en: 'Hi Zannián, I saw your portfolio and I’d like a quote for',
+  },
+  previewLabel: { es: 'Así llega tu mensaje', en: 'Your message' },
+  pickOne: { es: 'Elige al menos un servicio', en: 'Pick at least one service' },
+  sendBuilt: { es: 'Enviar por WhatsApp', en: 'Send on WhatsApp' },
+  genericText: {
+    es: 'Hola Zannián, vi tu portafolio y quiero cotizar un proyecto.',
+    en: 'Hi Zannián, I saw your portfolio and I’d like a quote for a project.',
+  },
+  copyEmail: { es: 'Copiar correo', en: 'Copy email' },
+  copied: { es: '¡Copiado!', en: 'Copied!' },
 };

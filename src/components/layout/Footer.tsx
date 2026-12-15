@@ -1,11 +1,13 @@
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Pause, Play } from 'lucide-react';
 import { footer, profile, ui } from '../../data/content';
 import { PAGE_ORDER, ROUTES } from '../../lib/router';
 import { Link } from '../ui/Link';
 import { useT } from '../../hooks/useT';
+import { setPaused, usePaused } from '../../lib/prefs';
 
 export function Footer() {
   const { t } = useT();
+  const paused = usePaused();
   return (
     <footer className="relative isolate overflow-hidden border-t border-line">
       <div
@@ -50,18 +52,33 @@ export function Footer() {
             {t(footer.tagline)} © {new Date().getFullYear()}
           </p>
         </div>
-        <a
-          href="#main"
-          data-magnetic
-          className="group inline-flex items-center self-start rounded-full border border-line-strong py-2 pr-2 pl-5 text-sm font-medium transition-colors hover:border-accent sm:self-auto"
-        >
-          <span data-magnetic-inner className="inline-flex items-center gap-3">
-            {t(footer.backToTop)}
-            <span className="grid size-9 place-items-center rounded-full bg-surface-2 transition-transform duration-300 group-hover:-translate-y-1">
-              <ArrowUp className="size-4" aria-hidden />
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            aria-pressed={paused}
+            onClick={() => setPaused(!paused)}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm text-muted transition-[color,border-color,scale] duration-150 hover:border-accent hover:text-fg"
+          >
+            {paused ? (
+              <Play className="size-4" aria-hidden />
+            ) : (
+              <Pause className="size-4" aria-hidden />
+            )}
+            {t(paused ? footer.play : footer.pause)}
+          </button>
+          <a
+            href="#main"
+            data-magnetic
+            className="group inline-flex items-center self-start rounded-full border border-line-strong py-2 pr-2 pl-5 text-sm font-medium transition-colors hover:border-accent sm:self-auto"
+          >
+            <span data-magnetic-inner className="inline-flex items-center gap-3">
+              {t(footer.backToTop)}
+              <span className="grid size-9 place-items-center rounded-full bg-surface-2 transition-transform duration-300 group-hover:-translate-y-1">
+                <ArrowUp className="size-4" aria-hidden />
+              </span>
             </span>
-          </span>
-        </a>
+          </a>
+        </div>
       </div>
     </footer>
   );

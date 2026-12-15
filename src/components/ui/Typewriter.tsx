@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useReducedMotion } from '../../hooks/useMediaQuery';
+import { usePaused } from '../../lib/prefs';
 
 type Props = { words: string[]; startDelay?: number };
 
@@ -8,7 +9,7 @@ type Props = { words: string[]; startDelay?: number };
  * los lectores de pantalla reciben todas las frases de una vez.
  */
 export function Typewriter({ words, startDelay = 2600 }: Props) {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotion() || usePaused();
   const [s, setS] = useState({ i: 0, len: words[0].length, deleting: false, started: false });
 
   useEffect(() => {

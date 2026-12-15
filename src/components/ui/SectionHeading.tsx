@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Avatar, type AvatarName } from './Avatar';
 import { Link } from './Link';
+import { Paw } from './Paw';
 
 type Props = {
   id: string;
@@ -41,6 +42,7 @@ export function SectionHeading({ id, kicker, title, intro, avatar, level = 2, mo
             aria-hidden
             className="h-px w-10 bg-[linear-gradient(90deg,var(--accent),var(--accent-2))]"
           />
+          <Paw className="size-3.5 shrink-0 -rotate-12 text-accent-3" />
           {kicker}
         </p>
         <Heading

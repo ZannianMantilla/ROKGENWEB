@@ -51,6 +51,7 @@
         var d = document.documentElement;
         try {
           if (localStorage.getItem('lang') === 'en') d.lang = 'en';
+          if (localStorage.getItem('paused')) d.setAttribute('data-paused', '');
           if (
             sessionStorage.getItem('pl') ||
             matchMedia('(prefers-reduced-motion: reduce)').matches

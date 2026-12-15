@@ -1,3 +1,5 @@
+import { isPaused } from './prefs';
+
 /**
  * Gradiente mesh animado con un fragment shader mínimo (sin librerías).
  * Renderiza a media resolución, se pausa fuera de pantalla o con la pestaña oculta,
@@ -94,7 +96,7 @@ export function startMeshGradient(canvas: HTMLCanvasElement, reduced: boolean): 
   };
   const play = () => {
     cancelAnimationFrame(raf);
-    if (reduced) draw(performance.now());
+    if (reduced || isPaused()) draw(performance.now());
     else if (visible && !document.hidden) raf = requestAnimationFrame(loop);
   };
 
@@ -114,8 +116,10 @@ export function startMeshGradient(canvas: HTMLCanvasElement, reduced: boolean): 
   });
   ro.observe(canvas);
   document.addEventListener('visibilitychange', play);
+  addEventListener('motionpause', play);
 
   return () => {
+    removeEventListener('motionpause', play);
     cancelAnimationFrame(raf);
     io.disconnect();
     ro.disconnect();

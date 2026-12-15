@@ -45,3 +45,18 @@ export function setLang(lang: Lang) {
 export function useLang() {
   return useSyncExternalStore(langStore.subscribe, langStore.get, langStore.server);
 }
+
+/* ---------- Pausa de animaciones (WCAG 2.2.2: todo lo que se mueve más de 5 s se puede parar) ---------- */
+export const isPaused = () => document.documentElement.hasAttribute('data-paused');
+const pausedStore = createStore<boolean>(isPaused, false);
+
+export function setPaused(paused: boolean) {
+  document.documentElement.toggleAttribute('data-paused', paused);
+  save('paused', paused ? '1' : '');
+  pausedStore.emit();
+  dispatchEvent(new Event('motionpause'));
+}
+
+export function usePaused() {
+  return useSyncExternalStore(pausedStore.subscribe, pausedStore.get, pausedStore.server);
+}
