@@ -9,7 +9,9 @@ type Props = { words: string[]; startDelay?: number };
  * los lectores de pantalla reciben todas las frases de una vez.
  */
 export function Typewriter({ words, startDelay = 2600 }: Props) {
-  const reduced = useReducedMotion() || usePaused();
+  const prefersReduced = useReducedMotion();
+  const paused = usePaused();
+  const reduced = prefersReduced || paused;
   const [s, setS] = useState({ i: 0, len: words[0].length, deleting: false, started: false });
 
   useEffect(() => {

@@ -7,3 +7,7 @@ dist-ssr
 lighthouse-*.html
 lighthouse-*.json
 *.tsbuildinfo
+
+# Salidas de las auditorías de diseño (se regeneran)
+.taste-skill/
+.impeccable/review/

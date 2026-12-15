@@ -131,10 +131,6 @@ export const hero = {
   crystal: {
     label: { es: 'Tocar el cristal del avatar', en: 'Tap the avatar’s crystal' },
   },
-  headlineLabel: {
-    es: 'Zannián Mantilla Celis — Desarrollador de Software | Frontend | Mobile | Análisis de Datos | Soporte TI',
-    en: 'Zannián Mantilla Celis — Software Developer | Frontend | Mobile | Data Analysis | IT Support',
-  },
 };
 
 /* ------------------------------------------------------------------ */
@@ -1329,7 +1325,6 @@ export const detail = {
     en: 'Hi Zannián, I saw your portfolio and I’d like a quote for',
   },
   previewLabel: { es: 'Así llega tu mensaje', en: 'Your message' },
-  pickOne: { es: 'Elige al menos un servicio', en: 'Pick at least one service' },
   sendBuilt: { es: 'Enviar por WhatsApp', en: 'Send on WhatsApp' },
   genericText: {
     es: 'Hola Zannián, vi tu portafolio y quiero cotizar un proyecto.',
